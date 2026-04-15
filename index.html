@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>उदय इलेक्ट्रिकल सेवाएं | AC रिपेयर | चंडीगढ़</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+    body {
+      background: #fef8f0;
+      color: #1f2a3a;
+      line-height: 1.5;
+    }
+    header {
+      background: #ff8c00;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+    }
+    .logo span {
+      font-size: 1rem;
+      background: #fff;
+      color: #ff8c00;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      margin-left: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e2a3a 0%, #0f1a24 100%);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      background: #ff8c00;
+      color: #1f2a3a;
+      padding: 0.8rem 1.8rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.5rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #ff8c00;
+      color: #ff8c00;
+    }
+    section {
+      padding: 3rem 1rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ff8c00;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #ff8c00;
+      margin: 0.5rem auto 0;
+      border-radius: 5px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #ffe0b5;
+      transition: 0.2s;
+    }
+    .service-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .testimonials {
+      background: #fff4e6;
+      border-radius: 40px;
+      padding: 1rem;
+    }
+    .testimonial-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 24px;
+      margin: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 5px solid #ff8c00;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .client-name {
+      font-weight: bold;
+      color: #ff8c00;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 240px;
+      background: white;
+      padding: 1.8rem;
+      border-radius: 28px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.5rem;
+    }
+    .call-btn {
+      background: #1e2a3a;
+    }
+    .sms-btn {
+      background: #34B7F1;
+    }
+    .review-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .review-form a {
+      display: inline-block;
+      background: #ff8c00;
+      color: #1f2a3a;
+      padding: 12px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    .booking-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .booking-form input, .booking-form select, .booking-form button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 40px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+    }
+    .booking-form button {
+      background: #ff8c00;
+      color: #1f2a3a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      background: #000000;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+    @media (max-width: 700px) {
+      nav { flex-direction: column; gap: 0.8rem; }
+      .hero h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">⚡ उदय इलेक्ट्रिकल सेवाएं <span>इलेक्ट्रिशियन</span></div>
+      <div class="nav-links">
+        <a href="#home">होम</a>
+        <a href="#services">सेवाएँ</a>
+        <a href="#portfolio">हमारे काम</a>
+        <a href="#booking">स्लॉट बुक करें</a>
+        <a href="#review">रिव्यू दें</a>
+        <a href="#testimonials">ग्राहक</a>
+        <a href="#contact">संपर्क</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>✅ उदय – विश्वसनीय इलेक्ट्रिशियन, चंडीगढ़</h1>
+      <p>घर, दुकान, ऑफिस की वायरिंग, फ्यूज, इन्वर्टर, <strong>AC रिपेयर और अनइंस्टॉल</strong> – 24x7 सेवा</p>
+      <p style="margin-top: 10px;">⏰ कार्य समय: सुबह 8:00 बजे से रात 10:00 बजे तक</p>
+      <a href="tel:+919598445509" class="btn">📞 कॉल करें</a>
+      <a href="https://wa.me/919598445509?text=नमस्ते,%20मुझे%20इलेक्ट्रिशियन%20चाहिए" class="btn btn-outline" target="_blank">💬 व्हाट्सएप करें</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">हमारी सेवाएं</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://placehold.co/100x100?text=वायरिंग" alt="वायरिंग">
+          <h3>घरेलू वायरिंग</h3>
+          <p>सुरक्षित और आधुनिक वायरिंग, नए कनेक्शन</p>
+        </div>
+        <div class="service-card">
+          <img src="https://placehold.co/100x100?text=फ्यूज" alt="फ्यूज">
+          <h3>फ्यूज और शॉर्ट सर्किट</h3>
+          <p>फ्यूज बदलना, शॉर्ट सर्किट ठीक करना</p>
+        </div>
+        <div class="service-card">
+          <img src="https://placehold.co/100x100?text=AC" alt="AC रिपेयर">
+          <h3>AC रिपेयर और अनइंस्टॉल</h3>
+          <p>एसी रिपेयर, गैस भरना, अनइंस्टॉल / इंस्टॉल</p>
+        </div>
+        <div class="service-card">
+          <img src="https://placehold.co/100x100?text=इन्वर्टर" alt="इन्वर्टर">
+          <h3>इन्वर्टर / बैटरी</h3>
+          <p>इन्वर्टर रिपेयर, बैटरी बदलना</p>
+        </div>
+        <div class="service-card">
+          <img src="https://placehold.co/100x100?text=औद्योगिक" alt="औद्योगिक">
+          <h3>औद्योगिक सेवा</h3>
+          <p>मोटर, कंट्रोल पैनल, थ्री-फेज वायरिंग</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" style="background: #fff4e6;">
+    <div class="container">
+      <h2 class="section-title">हमारे काम के नमूने</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x200?text=कंट्रोल+पैनल" alt="कंट्रोल पैनल">
+          <p>थ्री-फेज डिस्ट्रीब्यूशन बोर्ड</p>
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x200?text=वायरिंग" alt="वायरिंग">
+          <p>मॉड्यूलर स्विच के साथ घर की वायरिंग</p>
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x200?text=AC+सर्विसिंग" alt="AC सर्विसिंग">
+          <p>AC रिपेयर और सर्विसिंग</p>
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x200?text=इन्वर्टर" alt="इन्वर्टर">
+          <p>इन्वर्टर एवं बैटरी बैंक इंस्टॉलेशन</p>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 1.5rem;">※ आप यहाँ अपनी असली तस्वीरें लगा सकते हैं (images फोल्डर बनाकर)</p>
+    </div>
+  </section>
+
+  <!-- स्लॉट बुकिंग फॉर्म -->
+  <section id="booking" style="background: #1e2a3a; color: white;">
+    <div class="container">
+      <h2 class="section-title" style="color: #ff8c00;">स्लॉट बुक करें</h2>
+      <div class="booking-form">
+        <form action="#" method="post">
+          <input type="text" placeholder="आपका नाम *" required>
+          <input type="tel" placeholder="मोबाइल नंबर *" required>
+          <input type="date" placeholder="तारीख चुनें" required>
+          <select required>
+            <option value="">समय स्लॉट चुनें</option>
+            <option>सुबह 8:00 - 10:00</option>
+            <option>सुबह 10:00 - 12:00</option>
+            <option>दोपहर 12:00 - 2:00</option>
+            <option>दोपहर 2:00 - 4:00</option>
+            <option>शाम 4:00 - 6:00</option>
+            <option>शाम 6:00 - 8:00</option>
+            <option>रात 8:00 - 10:00</option>
+          </select>
+          <button type="submit">स्लॉट बुक करें</button>
+        </form>
+        <p style="font-size: 0.8rem; text-align: center; margin-top: 1rem;">⚠️ बुकिंग की पुष्टि के लिए हम आपको कॉल करेंगे।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ग्राहक समीक्षा देने का विकल्प -->
+  <section id="review" style="background: #fef8f0;">
+    <div class="container">
+      <h2 class="section-title">⭐ अपनी राय दें</h2>
+      <div class="review-form">
+        <p>आप हमारे बारे में अपनी समीक्षा व्हाट्सएप पर भेज सकते हैं।</p>
+        <a href="https://wa.me/919598445509?text=मैं%20अपनी%20समीक्षा%20देना%20चाहता%20हूँ%3A%0A%0Aनाम%3A%20%0Aसेवा%3A%20%0Aअनुभव%3A%20" target="_blank">💬 व्हाट्सएप पर रिव्यू भेजें</a>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">👉 आप सीधे इस लिंक पर क्लिक करें, फिर अपना नाम, सेवा और अनुभव लिखकर भेज दें। हम आपकी समीक्षा यहाँ पर प्रकाशित करेंगे।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- मौजूदा समीक्षाएँ -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">ग्राहक समीक्षा</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p>“उदय जी ने AC रिपेयर करके बहुत अच्छा काम किया। समय पर आए और सस्ता लिया।”</p>
+          <p class="client-name">- संदीप, चंडीगढ़</p>
+        </div>
+        <div class="testimonial-card">
+          <p>“नए घर की पूरी वायरिंग करवाई। बहुत साफ-सुथरा और सुरक्षित काम।”</p>
+          <p class="client-name">- अंकित वर्मा, मोहाली</p>
+        </div>
+        <div class="testimonial-card">
+          <p>“रात 11 बजे शॉर्ट सर्किट हुआ, उदय साहब तुरंत आ गए। 30 मिनट में ठीक किया।”</p>
+          <p class="client-name">- नेहा सिंह, पंचकूला</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: #1e2a3a; color: white;">
+    <div class="container">
+      <h2 class="section-title" style="color: #ff8c00;">संपर्क करें</h2>
+      <div class="contact-flex">
+        <div class="contact-info" style="background: #fef8f0; color:#1f2a3a;">
+          <p>📞 <strong>फोन नंबर:</strong> +91 95984 45509</p>
+          <p>📧 <strong>ईमेल:</strong> uday.electrician@gmail.com</p>
+          <p>📍 <strong>सर्विस एरिया:</strong> चंडीगढ़, मोहाली, पंचकूला</p>
+          <p>⏰ <strong>समय:</strong> सुबह 8:00 बजे से रात 10:00 बजे तक</p>
+          <a href="https://wa.me/919598445509?text=हैलो,%20मुझे%20इलेक्ट्रिशियन%20चाहिए" class="whatsapp-btn" target="_blank">💬 व्हाट्सएप करें</a>
+          <a href="tel:+919598445509" class="whatsapp-btn call-btn">📞 कॉल करें</a>
+          <a href="sms:+919598445509?body=नमस्ते%20उदय%20जी,%20मुझे%20इलेक्ट्रिकल%20सर्विस%20चाहिए" class="whatsapp-btn sms-btn">✉️ SMS भेजें</a>
+        </div>
+        <div class="contact-info" style="background: #fef8f0; text-align: center;">
+          <p><strong>⏰ कार्य घंटे:</strong><br> सुबह 8:00 बजे से रात 10:00 बजे तक<br> आपातकालीन सेवा 24x7</p>
+          <p style="font-size:0.9rem;">👉 सीधे कॉल, व्हाट्सएप या SMS करें, या ऊपर स्लॉट बुक करें।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 उदय इलेक्ट्रिकल सेवाएं | एक भरोसेमंद इलेक्ट्रिशियन – चंडीगढ़ | सभी अधिकार सुरक्षित</p>
+    <p style="margin-top: 8px;">⚡ AC रिपेयर | वायरिंग | इन्वर्टर | 24x7 सेवा ⚡</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId && targetId.startsWith("#")) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
